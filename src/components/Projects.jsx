@@ -1,143 +1,176 @@
 
-import { motion } from "motion/react";
+import { useState } from "react";
+
+import {
+  motion,
+  AnimatePresence,
+} from "motion/react";
 
 import {
   Cpu,
   Users,
   Wallet,
   House,
+  Code2,
+  ExternalLink,
   ArrowUpRight,
+  Layers,
+  Filter,
 } from "lucide-react";
 
-// Featured portfolio projects
+// Portfolio projects
 
 const projects = [
   {
-    number: "01",
+    id: 1,
     title: "IoT Smart Solar Tracker",
-    category: "IoT & Embedded Systems",
-    status: "Research / Prototype",
-    statusStyle:
-      "border-amber-500/30 bg-amber-500/10 text-amber-400",
 
-    icon: Cpu,
+    category: "IoT",
+    categoryLabel: "IoT & Embedded Systems",
+
+    status: "Research / Prototype",
+    featured: true,
 
     description:
-      "An IoT-based solar panel tracking and monitoring system focused on improving solar energy harvesting through intelligent panel positioning and performance monitoring.",
-
-    highlights: [
-      "Automated solar tracking concept",
-      "Solar performance monitoring",
-      "Monitoring dashboard",
-    ],
+      "An IoT-based solar panel tracking and monitoring system focused on improving solar energy harvesting through automated panel positioning and performance monitoring.",
 
     technologies: [
       "IoT",
       "Embedded Systems",
-      "Solar Tracking",
-      "Dashboard",
+      "Sensors",
+      "Microcontrollers",
+      "Web Dashboard",
     ],
+
+    icon: Cpu,
+
+    image: "",
+    github: "",
+    demo: "",
   },
 
   {
-    number: "02",
+    id: 2,
     title: "Chama Pamoja",
-    category: "Web Application",
-    status: "In Development",
-    statusStyle:
-      "border-blue-500/30 bg-blue-500/10 text-blue-400",
 
-    icon: Users,
+    category: "Web",
+    categoryLabel: "Web Application",
+
+    status: "In Development",
+    featured: false,
 
     description:
-      "A group management platform designed to support organized chama activities, member records, contribution tracking and access to group information.",
-
-    highlights: [
-      "Group information management",
-      "Contribution records",
-      "Database integration",
-    ],
+      "A group management platform designed to support chama activities, including group information, member contributions and financial record management.",
 
     technologies: [
       "PHP",
       "MySQL",
-      "Web Development",
-      "Database Design",
+      "JavaScript",
+      "HTML",
+      "CSS",
     ],
+
+    icon: Users,
+
+    image: "",
+    github: "",
+    demo: "",
   },
 
   {
-    number: "03",
+    id: 3,
     title: "Daily Expense Tracker",
-    category: "Desktop Application",
-    status: "Academic Project",
-    statusStyle:
-      "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
 
-    icon: Wallet,
+    category: "Desktop",
+    categoryLabel: "Desktop Application",
+
+    status: "Academic Project",
+    featured: false,
 
     description:
-      "A desktop application developed to help students record, organize and monitor daily expenses through a simple interface backed by a relational database.",
-
-    highlights: [
-      "Expense recording",
-      "Financial reports",
-      "Database integration",
-    ],
+      "A VB.NET desktop application designed to help students record daily expenses, manage financial records and generate expense reports using database integration.",
 
     technologies: [
       "VB.NET",
       "Microsoft Access",
-      "Desktop Development",
+      "SQL",
+      "Windows Forms",
     ],
+
+    icon: Wallet,
+
+    image: "",
+    github: "",
+    demo: "",
   },
 
   {
-    number: "04",
+    id: 4,
     title: "StudentsNest",
-    category: "Web Platform",
+
+    category: "Web",
+    categoryLabel: "Web Platform",
+
     status: "Concept / Development",
-    statusStyle:
-      "border-amber-500/30 bg-amber-500/10 text-amber-400",
+    featured: false,
+
+    description:
+      "A student accommodation platform concept connecting students searching for rental housing with landlords advertising available rooms and properties.",
+
+    technologies: [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "JavaScript",
+    ],
 
     icon: House,
 
-    description:
-      "A student accommodation platform concept connecting students with landlords, making it easier to discover available rooms, compare rental prices and contact property owners.",
-
-    highlights: [
-      "Accommodation listings",
-      "Property and rent information",
-      "Direct landlord communication",
-    ],
-
-    technologies: [
-      "Laravel (planned)",
-      "PHP",
-      "MySQL",
-      "Web Development",
-    ],
+    image: "",
+    github: "",
+    demo: "",
   },
 ];
 
+// Project filters
+
+const filters = [
+  "All",
+  "Web",
+  "Desktop",
+  "IoT",
+];
+
 function Projects() {
+
+  const [activeFilter, setActiveFilter] =
+    useState("All");
+
+  const filteredProjects =
+    activeFilter === "All"
+      ? projects
+      : projects.filter(
+          (project) =>
+            project.category === activeFilter
+        );
+
   return (
+
     <section
       id="projects"
       className="scroll-mt-20 border-t border-zinc-800 py-24"
     >
 
+      {/* Section heading */}
+
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-
-        {/* Section heading */}
+        transition={{ duration: 0.6 }}>
 
         <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-blue-400">
-          03 / Featured Projects
+          03 / Selected Work
         </p>
 
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -145,144 +178,253 @@ function Projects() {
           <div>
 
             <h2 className="max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-5xl">
-              Things I've been
+              Projects I've
               <span className="text-blue-400">
-                {" "}building.
+                {" "}worked on.
               </span>
             </h2>
 
             <p className="mt-6 max-w-2xl text-base leading-8 text-zinc-400">
-              A collection of academic projects, software
-              applications and technology solutions
+              A collection of software applications,
+              academic projects and technology solutions
               reflecting my development journey.
             </p>
 
           </div>
 
-          <span className="text-sm font-medium text-zinc-500">
-            04 Selected Projects
-          </span>
+          <div className="flex items-center gap-2 text-sm text-zinc-500">
+
+            <Layers size={17} />
+
+            {filteredProjects.length} Projects
+
+          </div>
 
         </div>
 
-        {/* Project cards */}
+      </motion.div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+      {/* Project filter controls */}
 
-          {projects.map((project, index) => {
+      <div className="mt-10 flex flex-wrap items-center gap-3">
+
+        <Filter
+          size={18}
+          className="text-zinc-500"
+        />
+
+        {filters.map((filter) => (
+
+          <button
+            key={filter}
+            type="button"
+            onClick={() => setActiveFilter(filter)}
+            aria-pressed={activeFilter === filter}
+            className={`rounded-full border px-5 py-2.5 text-sm font-medium transition-all duration-200 ${
+              activeFilter === filter
+                ? "border-blue-500 bg-blue-500 text-white"
+                : "border-zinc-700 bg-zinc-900 text-zinc-400 hover:border-blue-500/50 hover:text-white"
+            }`}
+          >
+
+            {filter}
+
+          </button>
+
+        ))}
+
+      </div>
+
+      {/* Filtered project cards */}
+
+      <AnimatePresence mode="wait">
+
+        <motion.div
+          key={activeFilter}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.25 }}
+          className="mt-10 grid gap-6 md:grid-cols-2"
+        >
+
+          {filteredProjects.map((project) => {
 
             const Icon = project.icon;
 
             return (
 
               <motion.article
-                key={project.number}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.1,
-                }}
-                className="group flex h-full flex-col rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-zinc-900 sm:p-8"
+                key={project.id}
+                layout
+                className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40 transition-colors duration-300 hover:border-blue-500/50 hover:bg-zinc-900"
               >
 
-                {/* Card top */}
+                {/* Project image or placeholder */}
 
-                <div className="flex items-start justify-between">
+                <div className="relative flex aspect-video items-center justify-center overflow-hidden border-b border-zinc-800 bg-linear-to-br from-blue-500/10 via-zinc-900 to-zinc-950">
 
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 transition-colors group-hover:bg-blue-500/20">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={`${project.title} project screenshot`}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
 
-                    <Icon size={25} />
+                  ) : (
 
-                  </div>
+                    <div className="flex flex-col items-center gap-4">
 
-                  <span className="text-sm font-medium text-zinc-600">
-                    {project.number}
+                      <div className="rounded-2xl border border-blue-500/20 bg-blue-500/10 p-6 text-blue-400 transition-transform duration-300 group-hover:scale-110">
+
+                        <Icon size={45} strokeWidth={1.4}/>
+
+                      </div>
+
+                      <div className="text-center">
+
+                        <p className="font-semibold text-zinc-300">
+                          {project.title}
+                        </p>
+
+                        <p className="mt-1 text-xs text-zinc-500">
+                          Project preview
+                        </p>
+
+                      </div>
+
+                    </div>
+
+                  )}
+
+                  {/* Project category */}
+
+                  <span className="absolute left-4 top-4 rounded-full border border-zinc-700 bg-zinc-950/90 px-3 py-1.5 text-xs font-medium text-zinc-300">
+
+                    {project.categoryLabel}
+
                   </span>
 
-                </div>
+                  {/* Featured project badge */}
 
-                {/* Project information */}
+                  {project.featured && (
 
-                <div className="mt-7">
+                    <span className="absolute right-4 top-4 rounded-full border border-blue-400/30 bg-blue-500/20 px-3 py-1.5 text-xs font-semibold text-blue-300">
 
-                  <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
-                    {project.category}
-                  </p>
-
-                  <h3 className="mt-3 text-xl font-bold text-white transition-colors group-hover:text-blue-400 sm:text-2xl">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-7 text-zinc-400">
-                    {project.description}
-                  </p>
-
-                </div>
-
-                {/* Project highlights */}
-
-                <div className="mt-6">
-
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-zinc-500">
-                    Key Features
-                  </p>
-
-                  <ul className="space-y-2">
-
-                    {project.highlights.map((highlight) => (
-
-                      <li
-                        key={highlight}
-                        className="flex items-center gap-2 text-sm text-zinc-300"
-                      >
-
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
-
-                        {highlight}
-
-                      </li>
-
-                    ))}
-
-                  </ul>
-
-                </div>
-
-                {/* Technology badges */}
-
-                <div className="mt-7 flex flex-wrap gap-2">
-
-                  {project.technologies.map((technology) => (
-
-                    <span
-                      key={technology}
-                      className="rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-medium text-zinc-400"
-                    >
-
-                      {technology}
+                      Featured
 
                     </span>
 
-                  ))}
+                  )}
 
                 </div>
 
-                {/* Project status */}
+                {/* Project details */}
 
-                <div className="mt-7 flex items-center justify-between border-t border-zinc-800 pt-5">
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
 
-                  <span
-                    className={`rounded-full border px-3 py-1.5 text-xs font-medium ${project.statusStyle}`}
-                  >
-                    {project.status}
-                  </span>
+                  <div className="flex items-start justify-between gap-3">
 
-                  <ArrowUpRight
-                    size={19}
-                    className="text-zinc-600 transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-blue-400"
-                  />
+                    <h3 className="text-xl font-bold text-white transition-colors group-hover:text-blue-400">
+
+                      {project.title}
+
+                    </h3>
+
+                    <ArrowUpRight
+                      size={20}
+                      className="shrink-0 text-zinc-600 transition-colors group-hover:text-blue-400"
+                    />
+
+                  </div>
+
+                  <p className="mt-4 text-sm leading-7 text-zinc-400">
+
+                    {project.description}
+
+                  </p>
+
+                  {/* Technology badges */}
+
+                  <div className="mt-6 flex flex-wrap gap-2">
+
+                    {project.technologies.map((technology) => (
+
+                      <span
+                        key={technology}
+                        className="rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-medium text-zinc-400"
+                      >
+
+                        {technology}
+
+                      </span>
+
+                    ))}
+
+                  </div>
+
+                  {/* Project status */}
+
+                  <div className="mt-6">
+
+                    <span className="inline-flex rounded-full border border-zinc-700 px-3 py-1.5 text-xs text-zinc-400">
+
+                      {project.status}
+
+                    </span>
+
+                  </div>
+
+                  {/* Project actions */}
+
+                  <div className="mt-auto flex flex-wrap items-center gap-5 border-t border-zinc-800 pt-5">
+
+                    {project.github && (
+
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-medium text-zinc-300 transition-colors hover:text-blue-400"
+                      >
+
+                        <Code2 size={17}/>
+
+                        Source Code
+
+                      </a>
+
+                    )}
+
+                    {project.demo && (
+
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-medium text-zinc-300 transition-colors hover:text-blue-400"
+                      >
+
+                        <ExternalLink size={17}/>
+
+                        Live Demo
+
+                      </a>
+
+                    )}
+
+                    {!project.github && !project.demo && (
+
+                      <span className="text-xs text-zinc-600">
+
+                        Links not published yet
+
+                      </span>
+
+                    )}
+
+                  </div>
 
                 </div>
 
@@ -292,27 +434,12 @@ function Projects() {
 
           })}
 
-        </div>
+        </motion.div>
 
-        {/* Closing statement */}
-
-        <div className="mt-12 border-l-2 border-blue-500 pl-6">
-
-          <p className="text-sm font-semibold text-white">
-            More projects are in progress.
-          </p>
-
-          <p className="mt-2 max-w-2xl text-sm leading-7 text-zinc-400">
-            I'm continuously exploring new ideas, building
-            applications and expanding my technical
-            experience through practical development.
-          </p>
-
-        </div>
-
-      </motion.div>
+      </AnimatePresence>
 
     </section>
+
   );
 }
 
